@@ -7,14 +7,14 @@ class ConnectionType(Enum):
     star = 3   # звезда
 
 def is_full_connected (v: int, r: int, links: List[Tuple[int, int]]):
-    temp = [0] * v
+    edge = [0] * v
 
     for i, j in links:
-        temp[i-1] += 1
-        temp[j-1] += 1
+        edge[i - 1] += 1
+        edge[j - 1] += 1
 
-    for count in temp:
-        if count != v-1:
+    for count in edge:
+        if count != v - 1:
             return False
     return True
 
