@@ -1,3 +1,4 @@
+from random import choice
 from typing import List, Tuple
 from enum import Enum
 
@@ -16,6 +17,7 @@ def is_full_connected (v: int, r: int, links: List[Tuple[int, int]]):
     for count in edge:
         if count != v - 1:
             return False
+    return True
 
 def connection_type (v: int, r: int, links: List[Tuple[int, int]]) -> ConnectionType:
     edge = [0] * v
@@ -35,9 +37,25 @@ def connection_type (v: int, r: int, links: List[Tuple[int, int]]) -> Connection
 
     return None
 
+print("1 - Определить, является ли заданная сеть полносвязаной")
+print("2 - Определить, к какому типу неполносвязных сетей относится сеть")
 
-Test = is_full_connected(4,6,[(1,2), (2,3), (1,3), (1,4),(4,2),(4,3)])
-print(Test)
-print(connection_type(5,4, [(1,2), (2,3), (3,4), (4,5)]))
-print(connection_type(5,5, [(1,2), (2,3), (3,4), (4,5), (5,1)]))
-print(connection_type(5,4, [(1,2), (1,3), (1,4), (1,5)]))
+choice = input("Выберите пункт: ")
+
+v, r = map(int, input("Введите количество вершин и рёбер через пробел: ").split())
+
+links = []
+print("Введите рёбра (по два числа через пробел):")
+for _ in range(r):
+    i, j = map(int, input().split())
+    links.append((i, j))
+
+if choice == "1":
+    if is_full_connected(v, r, links):
+        print("Сеть полносвязная")
+    else:
+        print("Сеть не полносвязная")
+
+elif choice == "2":
+    topo = connection_type(v, r, links)
+    print("Тип топологии:", topo.name)
